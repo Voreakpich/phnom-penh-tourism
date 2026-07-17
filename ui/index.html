@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phnom Penh Tourism Recommendation Platform</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Decorative Corners -->
+  <div class="ornament top-left"></div>
+  <div class="ornament top-right"></div>
+  <div class="ornament bottom-left"></div>
+  <div class="ornament bottom-right"></div>
+
+  <header class="hero" id="hero">
+    <!-- Photo collage -->
+    <div class="hero-collage">
+      <img src="assets/palace.png" alt="Palace" class="collage-img" />
+      <img src="assets/city.png" alt="City" class="collage-img" />
+      <img src="assets/culture.jpg" alt="Culture" class="collage-img collage-img-rotate" />
+      <img src="assets/night.png" alt="Night" class="collage-img" />
+      <img src="assets/river.png" alt="River" class="collage-img" />
+    </div>
+
+    <div class="hero-content">
+      <h1 class="hero-title">Hello Phnom Penh,</h1>
+    </div>
+
+    <!-- Golden ribbon wave -->
+    <canvas id="silkCanvas" class="hero-wave"></canvas>
+  </header>
+
+  <section class="form-section" id="form-section">
+    <h2>Tell Us About Your Trip</h2>
+    <p class="section-sub">We'll ask a few questions to find the perfect places for you.</p>
+
+    <div class="form-card" id="form-card">
+      <div class="step-indicator" id="stepIndicator">Step 1 / 3</div>
+
+      <!-- STEP 1: Main Interest -->
+      <div class="step-section active" id="step1">
+        <div class="form-row">
+          <div class="field field-full">
+            <label class="center-label">What brings you to Phnom Penh?</label>
+            <div class="pill-group" id="mainInterestGroup">
+              <button type="button" class="pill-btn" data-value="History">History</button>
+              <button type="button" class="pill-btn" data-value="Culture">Culture</button>
+              <button type="button" class="pill-btn" data-value="Relax">Relax</button>
+              <button type="button" class="pill-btn" data-value="Food">Food</button>
+              <button type="button" class="pill-btn" data-value="Shopping">Shopping</button>
+              <button type="button" class="pill-btn" data-value="Entertainment">Entertainment</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: Dynamic Sub Interest -->
+      <div class="step-section hidden" id="step2">
+        <div class="form-row">
+          <div class="field field-full">
+            <button class="btn-back" id="btnBackTo1" type="button">← Back</button>
+            <label class="center-label" id="subInterestLabel">Follow-up question</label>
+            <div class="pill-group" id="subInterestGroup">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: General Filters -->
+      <div class="step-section hidden" id="step3">
+        <button class="btn-back" id="btnBackTo2" type="button">← Back</button>
+        <label class="center-label" style="margin-bottom:1.5rem; display:block;">A few final details...</label>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="timeAvailable">Time Available</label>
+            <select id="timeAvailable">
+              <option value="1-2 hours">1–2 hours</option>
+              <option value="Half day">Half day</option>
+              <option value="Full day">Full day</option>
+              <option value="Evening only">Evening only</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="companion">Travel Companion</label>
+            <select id="companion">
+              <option value="Solo">Solo</option>
+              <option value="Couple">Couple</option>
+              <option value="Family">Family</option>
+              <option value="Friends">Friends</option>
+              <option value="Business">Business trip</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="transport">Transportation</label>
+            <select id="transport">
+              <option value="Walking">Walking</option>
+              <option value="Tuk Tuk">Tuk Tuk</option>
+              <option value="Car">Car</option>
+              <option value="Bicycle">Bicycle</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="crowd">Crowd Preference</label>
+            <select id="crowd">
+              <option value="Quiet">Quiet places</option>
+              <option value="Moderate">Moderate crowd</option>
+              <option value="Busy">Busy & lively</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="environment">Environment</label>
+            <select id="environment">
+              <option value="Indoor">Indoor</option>
+              <option value="Outdoor">Outdoor</option>
+              <option value="Both">Both</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn-recommend" id="btnRecommend" type="button">Generate My Itinerary</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="results-section hidden" id="results-section">
+    <h2>Your Personalized Itinerary</h2>
+    <div class="budget-badge" id="summaryBadge"></div>
+    <div class="cards-grid" id="cardsGrid"></div>
+
+    <div class="route-box" id="routeBox">
+      <h3>Suggested Route <span id="transportBadge" class="chip chip-time"></span></h3>
+      <div class="route-visual" id="routeVisual"></div>
+    </div>
+  </section>
+
+  <!-- MAP MODAL -->
+  <div class="modal-overlay hidden" id="mapModal">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <h3 id="modalTitle">Place Name</h3>
+      <p class="modal-desc" id="modalDesc">Description</p>
+      <div class="modal-map-wrap">
+        <iframe id="modalMap" class="modal-map" src="" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <a id="modalLink" class="btn-directions" href="#" target="_blank" rel="noopener">
+        Open in Google Maps
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <p>Phnom Penh Tourism Recommendation Platform &middot; DSA Project</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

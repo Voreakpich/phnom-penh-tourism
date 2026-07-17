@@ -1,0 +1,4 @@
+timestamp,user_name,interest,budget_usd,budget_level,days,visit_month,recommendations,suggested_route
+2026-07-14 10:30:00,Sokha,culture,50.0,medium,2,4,Royal Palace; National Museum; Wat Phnom; Wat Ounalom; Khmer New Year Celebration; Tuol Sleng Genocide Museum; Killing Fields of Choeung Ek,Royal Palace -> National Museum -> Wat Phnom
+2026-07-14 11:15:00,David,shopping,25.0,medium,1,7,Central Market; Russian Market; Aeon Mall Sen Sok; Orussey Market,Central Market -> Russian Market
+2026-07-14 14:00:00,Maly,festival,10.0,low,3,11,Water Festival (Bon Om Touk); Pchum Ben Festival; Khmer New Year Celebration; Night Market & Light Festival; Chinese New Year Celebration,N/A
