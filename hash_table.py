@@ -8,7 +8,7 @@ Also handles CSV read/write so that user session data is persisted
 alongside the attraction data.
 """
 
-import csv
+import sqlite3
 import os
 from datetime import datetime
 
@@ -29,13 +29,13 @@ class Attraction:
 
 class HashTable:
     """Hash-table wrapper around Python dict for attraction storage
-    and CSV-based user-session persistence."""
+    and SQLite-based user-session persistence."""
 
-    def __init__(self, csv_file="user_data.csv"):
+    def __init__(self, db_file="tourism_data.db"):
         self.attractions = {}        # key: name  →  value: Attraction
-        self.csv_file = csv_file
+        self.db_file = db_file
         self._load_attractions()
-        self._init_csv()
+        self._init_db()
 
     # ── Build the attraction hash table ─────────────────────────────
     def _load_attractions(self):
@@ -106,52 +106,72 @@ class HashTable:
         """Return every attraction name (keys of the hash table)."""
         return self.attractions.keys()
 
-    # ── CSV: initialise ─────────────────────────────────────────────
-    def _init_csv(self):
-        if not os.path.exists(self.csv_file):
-            with open(self.csv_file, mode="w", newline="", encoding="utf-8") as f:
-                writer = csv.writer(f)
-                writer.writerow([
-                    "timestamp", "user_name", "interest",
-                    "budget_usd", "budget_level", "days",
-                    "visit_month", "recommendations", "suggested_route",
-                ])
+    # ── SQLite: initialise ──────────────────────────────────────────
+    def _init_db(self):
+        conn = sqlite3.connect(self.db_file)
+        cursor = conn.cursor()
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS user_sessions (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                timestamp TEXT,
+                user_name TEXT,
+                interest TEXT,
+                budget_usd REAL,
+                budget_level TEXT,
+                days INTEGER,
+                visit_month INTEGER,
+                recommendations TEXT,
+                suggested_route TEXT
+            )
+        ''')
+        conn.commit()
+        conn.close()
 
-    # ── CSV: save one session ───────────────────────────────────────
+    # ── SQLite: save one session ────────────────────────────────────
     def save_user_session(self, user_name, interest, budget_usd,
                           budget_level, days, visit_month,
                           recommendations, route):
         rec_names = "; ".join([a.name for a in recommendations])
         route_str = " -> ".join(route) if route else "N/A"
-        with open(self.csv_file, mode="a", newline="", encoding="utf-8") as f:
-            writer = csv.writer(f)
-            writer.writerow([
-                datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-                user_name, interest, budget_usd, budget_level,
-                days, visit_month, rec_names, route_str,
-            ])
+        timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-    # ── CSV: load all sessions ──────────────────────────────────────
+        conn = sqlite3.connect(self.db_file)
+        cursor = conn.cursor()
+        cursor.execute('''
+            INSERT INTO user_sessions (
+                timestamp, user_name, interest, budget_usd, budget_level,
+                days, visit_month, recommendations, suggested_route
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ''', (timestamp, user_name, interest, budget_usd, budget_level,
+              days, visit_month, rec_names, route_str))
+        conn.commit()
+        conn.close()
+
+    # ── SQLite: load all sessions ───────────────────────────────────
     def load_user_history(self):
-        if not os.path.exists(self.csv_file):
-            print("No user history found.")
+        if not os.path.exists(self.db_file):
+            print("No past sessions recorded yet.")
             return {}
 
-        history = {}
-        with open(self.csv_file, mode="r", encoding="utf-8") as f:
-            reader = csv.DictReader(f)
-            for idx, row in enumerate(reader):
-                history[idx] = row
+        conn = sqlite3.connect(self.db_file)
+        conn.row_factory = sqlite3.Row
+        cursor = conn.cursor()
+        cursor.execute('SELECT * FROM user_sessions')
+        rows = cursor.fetchall()
+        conn.close()
 
-        if not history:
+        if not rows:
             print("No past sessions recorded yet.")
             return {}
 
         print(f"\n{'='*65}")
-        print(f"   Past User Sessions  ({len(history)} record(s))")
+        print(f"   Past User Sessions  ({len(rows)} record(s))")
         print(f"{'='*65}")
-        for idx, record in history.items():
-            print(f"\n  Session #{idx + 1}")
+        history = {}
+        for idx, row in enumerate(rows):
+            record = dict(row)
+            history[idx] = record
+            print(f"\n  Session #{record['id']}")
             print(f"    Date       : {record['timestamp']}")
             print(f"    Name       : {record['user_name']}")
             print(f"    Interest   : {record['interest']}")

@@ -57,6 +57,27 @@ const EDGES = [
   ["Tuol Sleng Genocide Museum", "Killing Fields of Choeung Ek", 25]
 ];
 
+const IMAGE_MAP = {
+  "Royal Palace": "../PHNOMPENH PLACES/Royal Palace.jpg",
+  "National Museum": "../PHNOMPENH PLACES/National Museum.jpg",
+  "Tuol Sleng Genocide Museum": "../PHNOMPENH PLACES/Toul Sleng genocide musuem.jpg",
+  "Killing Fields of Choeung Ek": "../PHNOMPENH PLACES/Choeung Ek killing field.jpg",
+  "Central Post Office": "../PHNOMPENH PLACES/Central Post Office.jpg",
+  "Wat Phnom": "../PHNOMPENH PLACES/Wat Phnom.jpg",
+  "Wat Ounalom": "../PHNOMPENH PLACES/Wat Ounalom.jpg",
+  "Koh Pich (Diamond Island)": "../PHNOMPENH PLACES/Koh pich.jpg",
+  "Sisowath Quay": "../PHNOMPENH PLACES/Sisowat Quay.jpg",
+  "Malis Restaurant": "../PHNOMPENH PLACES/malis restaurant.jpg",
+  "Romdeng Restaurant": "../PHNOMPENH PLACES/Romdeng Restaurant.jpg",
+  "Night Market Street Food": "../PHNOMPENH PLACES/night-market-phnom-penh.png",
+  "Central Market": "../PHNOMPENH PLACES/Central_Market_Phsar_Thmei.jpg",
+  "Russian Market": "../PHNOMPENH PLACES/Russian market.jpg",
+  "Aeon Mall Phnom Penh": "../PHNOMPENH PLACES/aeon mall.jpg",
+  "Pontoon Club": "../PHNOMPENH PLACES/Poonton Club.jpg",
+  "Hard Rock Cafe": "../PHNOMPENH PLACES/hard rock.jpg",
+  "Aeon Mall Arcade & Cinema": "../PHNOMPENH PLACES/aeon mall arcade.jpg"
+};
+
 const TRANSPORT_MULTIPLIERS = { "Walking": 3.0, "Bicycle": 1.5, "Tuk Tuk": 1.2, "Car": 1.0 };
 
 const graph = {};
@@ -313,8 +334,14 @@ function openMap(name) {
   $("#modalTitle").textContent = name;
   $("#modalDesc").textContent = data.desc;
 
-  const embedUrl = `https://maps.google.com/maps?q=${data.lat},${data.lng}&z=16&output=embed`;
-  $("#modalMap").src = embedUrl;
+  const imgData = IMAGE_MAP[name];
+  if (imgData) {
+    $("#modalImage").src = imgData;
+    $("#modalImage").classList.remove("hidden");
+  } else {
+    $("#modalImage").src = "";
+    $("#modalImage").classList.add("hidden");
+  }
 
   const directUrl = `https://www.google.com/maps/search/?api=1&query=${data.lat},${data.lng}`;
   $("#modalLink").href = directUrl;
@@ -325,7 +352,8 @@ function openMap(name) {
 
 function closeMap() {
   $("#mapModal").classList.add("hidden");
-  $("#modalMap").src = "";
+  $("#modalImage").src = "";
+  $("#modalImage").classList.add("hidden");
   document.body.style.overflow = "";
 }
 
