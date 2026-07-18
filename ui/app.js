@@ -174,7 +174,7 @@ mainInterestBtns.forEach(btn => {
 
 // ═══════════════════ DECISION TREE ═══════════════════
 
-function recommend(mainCat, subCat, crowd, env) {
+function recommend(mainCat, subCat, crowd, env, budget) {
   const scored = [];
 
   for (const [name, a] of Object.entries(ATTRACTIONS)) {
@@ -182,6 +182,9 @@ function recommend(mainCat, subCat, crowd, env) {
 
     // Hard filter: Must match Main Category
     if (a.mainCat !== mainCat) continue;
+
+    // Budget filter: Skip if attraction price exceeds budget (only if budget is provided)
+    if (budget > 0 && a.price > budget) continue;
 
     // Level 2: Sub Interest exact match gets massive boost
     if (a.subCat === subCat) score += 50;
@@ -243,15 +246,19 @@ $("#btnRecommend").addEventListener("click", () => {
   const transport = $("#transport").value;
   const crowd = $("#crowd").value;
   const env = $("#environment").value;
+  
+  const userName = $("#userName") ? $("#userName").value.trim() : "";
+  const budget = $("#userBudget") ? parseFloat($("#userBudget").value) : 0;
 
   if (!mainCat || !subCat) return; // Prevent empty submission
 
-  const recs = recommend(mainCat, subCat, crowd, env);
+  const recs = recommend(mainCat, subCat, crowd, env, budget);
 
   const grid = $("#cardsGrid");
   grid.innerHTML = "";
 
-  $("#summaryBadge").textContent = `Category: ${mainCat} - ${subCat} | Transport: ${transport}`;
+  const nameDisplay = userName ? userName : "Traveler";
+  $("#summaryBadge").textContent = `For ${nameDisplay} | Budget: $${budget} | Category: ${mainCat} - ${subCat} | Transport: ${transport}`;
 
   recs.forEach((r, i) => {
     const card = document.createElement("div");

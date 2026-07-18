@@ -1,5 +1,7 @@
 import os
 import glob
+
+# pyrefly: ignore [missing-import]
 from PIL import Image
 
 photo_dir = r"c:\Users\MSI\.gemini\antigravity\scratch\phnom_penh_tourism\photos\photo"

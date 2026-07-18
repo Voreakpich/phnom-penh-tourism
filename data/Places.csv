@@ -1,0 +1,27 @@
+ID,Location,Category,Description,Price
+1,Royal Palace,Monument,"Architecture, History, Culture",10+
+2,National Museum,Monument,"History, Artifact, Culture",10+
+3,Toul Sleng Genocide Museum,Monument,"Genocide, History",10+
+4,Preah srey Icanavarman Musuem,Monument,"Modernity, History, Artifact",10+
+5,Killing Fields of Choeung Ek,Monument,"Genocide, History",10+
+6,Wat Phnom,Monument,"Architecrure, Artifact, Religious",0
+7,Vattanak Building,Shopping,"Fashion, Modern, High-Class",100+
+8,Central Market,Shopping,"Minimalism, Old-Styled, Culture, Eatery, Souvenier",0
+9,Night Market,Shopping,"Eatery, Souvenier, Crowded",0
+10,Olympyia,Shopping,"Gaming, Socialy, Movie, Gym, Calm",0
+11,Chip Mong Noro Lane,Shopping,"Gaming, Socialy, Movie, Crowded",0
+12,Nagaworld,Shopping,"Gaming, High-Class",100+
+13,Riverside,Streetwalk,"Relax, Chill, Park",0
+14,Basac Land,Streetwalk,"Bar, Chill,  Eatery, Night",0
+15,Café Lounge,Café & Eatery,"Photoshoot, Outdoor, Flowery, ",3+
+16,House of fae,Café & Eatery,"Photoshoot, Indoor, Fairytale, Soft",3+
+17,Maloop,Café & Eatery,"Relax, Photoshhot, Flowery, Soft",3+
+18,National Library,Monument,"Architecture, Book, Soft, Library",10+
+19,The Queen Mother Library (QML),Monument,"Modern, Fancy, Book, Library",10+
+20,LH&SN Café + Bisto,Café & Eatery,"Calming, Fancy,  View, Restaurant",5+
+21,LA. CHRONIQUE,Café & Eatery,"Hotel, Fancy, Minimalism, Restaurant",5+
+22,Kinin,Café & Eatery,"Bar, Outdoor, Soft",2.5+
+23,PH Euro Park,Streetwalk,"Park, View",0
+24,Boobarae,Salon,"Nail, Massage, Hair, Spa",30+
+25,Jol Mlob,Salon,"Acne Care, Nail, Spa, Massage",30+
+26,VICCI Beauty Bar,Salon,"Nail, Hair Make Up, Make Up",30+

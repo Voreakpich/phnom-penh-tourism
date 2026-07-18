@@ -20,7 +20,8 @@ class TourismSystem:
     def __init__(self):
         self.attractions = {}          # Hash Table for fast lookup
         self.graph = defaultdict(list)  # Graph for route planning
-        self.csv_file = "user_data.csv"
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+        self.csv_file = os.path.join(script_dir, "..", "data", "user_data.csv")
         self.build_data()
         self._init_csv()
 

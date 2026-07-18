@@ -6,8 +6,14 @@ based on interest, budget, available days, and visiting month.
 """
 
 
-class DecisionTree:
+class AttractionTree:
     """Simple decision-tree recommender."""
+
+    def __init__(self):
+        self.attractions = []
+        
+    def build_tree_from_list(self, attractions):
+        self.attractions = attractions
 
     # ── Budget classification (first decision node) ─────────────────
     @staticmethod
